@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Hipotesis Avogadro</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#1A0A2E;--surface:#241040;--surface2:#2E1850;
+  --violet:#A78BFA;--violet-dim:#6D28D9;--violet-dark:#4C1D95;
+  --pink:#F472B6;--pink-dim:#831843;
+  --green:#34D399;--green-dim:#065F46;
+  --text:#EDE9FE;--muted:#9B8EC4;--border:rgba(167,139,250,0.2);
+}
+body{background:var(--bg);color:var(--text);font-family:'Mulish',sans-serif;font-size:16px;line-height:1.75}
+
+/* ANIMATED STARS */
+header{
+  padding:4.5rem 2rem 3rem;text-align:center;
+  background:radial-gradient(ellipse at 20% 50%,#2E1850 0%,#1A0A2E 60%),
+             radial-gradient(ellipse at 80% 20%,#240840 0%,transparent 50%);
+  border-bottom:1px solid var(--border);position:relative;overflow:hidden;
+}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s infinite}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+.chip{display:inline-block;background:rgba(167,139,250,0.12);border:1px solid var(--border);
+  color:var(--violet);font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  padding:6px 18px;border-radius:20px;margin-bottom:1.25rem;position:relative}
+header h1{font-family:'Spectral',serif;font-size:clamp(2rem,5vw,3.4rem);
+  font-weight:700;color:#fff;line-height:1.2;position:relative}
+header h1 em{color:var(--violet);font-style:normal}
+.hsub{margin-top:.75rem;color:var(--muted);font-size:.9rem;position:relative}
+.vrule{width:60px;height:2px;background:linear-gradient(90deg,var(--violet),var(--pink));
+  margin:1.25rem auto 0;border-radius:2px}
+
+.container{max-width:880px;margin:0 auto;padding:3rem 2rem}
+.stag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--violet);margin-bottom:.35rem}
+h2{font-family:'Spectral',serif;font-size:1.8rem;font-weight:600;color:#fff;
+  margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+p{margin-bottom:1rem;color:var(--text)}
+
+.def-box{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--violet);
+  border-radius:8px;padding:1.75rem 2rem;margin-bottom:3rem}
+.def-box p{color:#DDD6FE}
+.formula-center{font-family:'Spectral',serif;font-size:1.3rem;font-weight:600;
+  color:var(--violet);text-align:center;margin:1rem 0}
+
+/* KEY NUMBER */
+.avogadro-number{
+  background:linear-gradient(135deg,var(--violet-dark),#2E1850);
+  border:1px solid var(--border);border-radius:10px;
+  padding:2rem;text-align:center;margin-bottom:3rem;
+}
+.avo-num{font-family:'Spectral',serif;font-size:2.2rem;font-weight:700;color:var(--violet);
+  letter-spacing:1px;display:block}
+.avo-label{font-size:.85rem;color:var(--muted);margin-top:.35rem;display:block}
+.avo-explain{font-size:.9rem;color:#DDD6FE;margin-top:1rem;line-height:1.7}
+
+/* PENEMU */
+.penemu-grid{display:grid;grid-template-columns:220px 1fr;gap:2.5rem;margin-bottom:3rem;align-items:start}
+@media(max-width:580px){.penemu-grid{grid-template-columns:1fr}}
+.pfr{width:190px;height:250px;margin:0 auto;overflow:hidden;border-radius:8px;
+  border:2px solid var(--violet-dim);background:var(--surface2);
+  box-shadow:6px 6px 0 var(--violet-dark)}
+.pfr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pname{margin-top:.75rem;font-family:'Spectral',serif;font-size:1rem;font-weight:600;color:#fff;text-align:center}
+.pyear{font-size:.78rem;color:var(--muted);text-align:center;margin-top:2px}
+.hbox{background:rgba(167,139,250,0.08);border-left:3px solid var(--violet);
+  padding:.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0}
+.hbox em{color:#DDD6FE;font-style:italic}
+
+/* MOLECULE DIAGRAM */
+.mol-diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:2rem;margin-bottom:3rem}
+.mol-diagram h3{font-family:'Spectral',serif;color:#fff;font-size:1.2rem;font-weight:600;margin-bottom:1.25rem}
+.container-row{display:flex;align-items:flex-end;justify-content:space-around;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}
+.gas-container{text-align:center}
+.flask{
+  width:90px;height:100px;margin:0 auto;
+  border:2px solid;border-radius:10px;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.molecule-dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:#fff}
+.gas-label{font-family:'Spectral',serif;font-weight:600;font-size:1rem;margin-top:.5rem}
+.gas-mol{font-size:.78rem;color:var(--muted);margin-top:2px}
+.gas-vol{font-size:.72rem;color:var(--violet);margin-top:2px}
+
+/* COMPARISON TABLE */
+.comp-table{width:100%;border-collapse:collapse;margin-bottom:3rem}
+.comp-table th{background:var(--violet-dark);color:#fff;font-size:.78rem;
+  letter-spacing:1.5px;text-transform:uppercase;padding:.7rem 1rem;text-align:left}
+.comp-table td{padding:.7rem 1rem;border-bottom:1px solid var(--border);font-size:.9rem;color:var(--text)}
+.comp-table .hl{color:var(--violet);font-weight:600}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table tr:hover td{background:rgba(167,139,250,0.05)}
+
+/* IMPACT CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:3rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:1.25rem;border-top:3px solid var(--violet)}
+.card-icon{font-size:1.75rem;margin-bottom:.5rem}
+.card h4{font-family:'Spectral',serif;font-size:1rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.card p{font-size:.875rem;color:var(--muted);margin:0;line-height:1.6}
+
+/* TIMELINE */
+.tline{position:relative;margin-bottom:3rem}
+.tline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:1px;background:var(--border)}
+.ti{display:flex;gap:1.25rem;margin-bottom:1.5rem;align-items:flex-start}
+.ti-dot{width:32px;height:32px;border-radius:50%;background:var(--violet-dark);
+  border:2px solid var(--violet);color:var(--violet);
+  font-size:.68rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;position:relative}
+.ti strong{display:block;color:#fff;font-family:'Spectral',serif;font-size:1rem;font-weight:600}
+.ti span{font-size:.88rem;color:var(--muted)}
+
+blockquote{border-left:3px solid var(--violet);padding:.85rem 1.25rem;
+  background:rgba(167,139,250,0.07);border-radius:0 6px 6px 0;margin:0 0 3rem}
+blockquote p{font-family:'Spectral',serif;font-size:1.1rem;color:#DDD6FE;font-style:italic;margin:0}
+blockquote cite{display:block;margin-top:.5rem;font-size:.78rem;color:var(--muted);font-style:normal}
+
+.sumlist{list-style:none;padding:0;margin-bottom:2rem}
+.sumlist li{padding:.6rem 0 .6rem 1.5rem;border-bottom:1px solid var(--border);
+  position:relative;color:var(--text);font-size:.95rem}
+.sumlist li::before{content:'›';position:absolute;left:0;color:var(--violet);font-weight:700;font-size:1.1rem}
+
+footer{background:var(--surface);border-top:1px solid var(--border);text-align:center;
+  padding:1.5rem;font-size:.85rem;color:var(--muted)}
+footer span{color:var(--violet)}
+hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- decorative stars -->
+  <div class="star" style="width:3px;height:3px;top:10%;left:15%;animation-delay:.5s"></div>
+  <div class="star" style="width:2px;height:2px;top:25%;left:35%;animation-delay:1.2s"></div>
+  <div class="star" style="width:4px;height:4px;top:15%;right:20%;animation-delay:.8s"></div>
+  <div class="star" style="width:2px;height:2px;top:40%;right:40%;animation-delay:2s"></div>
+  <div class="star" style="width:3px;height:3px;top:60%;left:10%;animation-delay:1.5s"></div>
+
+  <div class="chip">Kimia Modern · Hipotesis</div>
+  <h1><em>Hipotesis</em> Avogadro</h1>
+  <p class="hsub">Avogadro's Hypothesis · Amedeo Avogadro · 1811</p>
+  <div class="vrule"></div>
+</header>
+
+<div class="container">
+
+  <section>
+    <p class="stag">Definisi</p>
+    <h2>Apa Itu Hipotesis Avogadro?</h2>
+    <div class="def-box">
+      <p>Hipotesis Avogadro menyatakan bahwa <strong>pada suhu dan tekanan yang sama, gas-gas yang berbeda dengan volume yang sama mengandung jumlah molekul yang sama</strong>, tidak bergantung pada jenis atau sifat fisika-kimia gas tersebut.</p>
+      <p class="formula-center">V ∝ n  (pada T dan P konstan)</p>
+      <p style="text-align:center;font-size:.88rem;color:#9B8EC4">Jika volume sama, suhu sama, tekanan sama → jumlah molekul sama (untuk gas apapun)</p>
+    </div>
+  </section>
+
+  <!-- AVOGADRO'S NUMBER SPOTLIGHT -->
+  <div class="avogadro-number">
+    <span class="avo-num">6,022 × 10²³</span>
+    <span class="avo-label">Bilangan Avogadro (N_A) — jumlah partikel dalam 1 mol zat</span>
+    <p class="avo-explain">
+      Satu mol gas apapun pada STP (0°C, 1 atm) menempati volume <strong style="color:var(--violet)">22,4 liter</strong> dan mengandung tepat <strong style="color:var(--violet)">6,022 × 10²³ molekul</strong>. Ini adalah konsekuensi langsung dari Hipotesis Avogadro dan merupakan salah satu konstanta fisika paling fundamental.
+    </p>
+  </div>
+
+  <section>
+    <p class="stag">Sang Penemu</p>
+    <h2>Lorenzo Romano Amedeo Carlo Avogadro</h2>
+    <div class="penemu-grid">
+      <div>
+        <div class="pfr">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Amedeo_Avogadro.png/440px-Amedeo_Avogadro.png"
+               alt="Amedeo Avogadro"
+               onerror="this.parentElement.innerHTML='<div style=\'height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem\'>Avogadro</div>'"/>
+        </div>
+        <p class="pname">Amedeo Avogadro</p>
+        <p class="pyear">9 Agustus 1776 — 9 Juli 1856</p>
+        <p class="pyear">Turin, Italia</p>
+      </div>
+      <div>
+        <p>Amedeo Avogadro adalah fisikawan dan kimiawan Italia yang lahir dari keluarga bangsawan di Turin. Meski latar belakang pendidikannya adalah hukum, ia tertarik pada fisika dan matematika hingga akhirnya mendedikasikan hidupnya untuk ilmu pengetahuan alam.</p>
+        <div class="hbox">
+          <em>"Hipotesis Avogadro awalnya diabaikan selama hampir 50 tahun. Baru pada Kongres Kimia Karlsruhe (1860), empat tahun setelah kematiannya, karya ini diakui dunia berkat Stanislao Cannizzaro."</em>
+        </div>
+        <p>Avogadro adalah orang pertama yang membedakan secara jelas antara <strong>atom</strong> (unit terkecil unsur) dan <strong>molekul</strong> (gabungan dua atom atau lebih). Perbedaan ini sangat krusial namun diabaikan oleh komunitas ilmiah selama puluhan tahun.</p>
+        <p>Ia menjabat sebagai profesor fisika matematika pertama di Universitas Turin dan terus berkarya hingga usia tua. Meski tidak melihat pengakuan atas karyanya semasa hidup, namanya kini diabadikan sebagai salah satu konstanta paling penting dalam kimia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOLECULE VISUAL -->
+  <div class="mol-diagram">
+    <p class="stag">Visualisasi Konsep</p>
+    <h3>Volume Sama, Suhu-Tekanan Sama → Jumlah Molekul Sama</h3>
+    <p style="color:var(--muted);font-size:.88rem">Tiga gas berbeda dalam wadah bervolume sama, pada kondisi T dan P yang identik:</p>
+
+    <div class="container-row">
+      <div class="gas-container">
+        <div class="flask" style="border-color:#3B82F6;background:rgba(59,130,246,0.08)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+            <div class="molecule-dot" style="background:#3B82F6">H</div>
+            <div class="molecule-dot" style="background:#3B82F6">H</div>
+            <div class="molecule-dot" style="background:#3B82F6">H</div>
+            <div class="molecule-dot" style="background:#3B82F6">H</div>
+            <div class="molecule-dot" style="background:#3B82F6">H</div>
+            <div class="molecule-dot" style="background:#3B82F6">H</div>
+          </div>
+        </div>
+        <div class="gas-label" style="color:#3B82F6">H₂</div>
+        <div class="gas-mol">6 molekul</div>
+        <div class="gas-vol">1 volume</div>
+      </div>
+
+      <div class="gas-container">
+        <div class="flask" style="border-color:#F97316;background:rgba(249,115,22,0.08)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+            <div class="molecule-dot" style="background:#F97316">O</div>
+            <div class="molecule-dot" style="background:#F97316">O</div>
+            <div class="molecule-dot" style="background:#F97316">O</div>
+            <div class="molecule-dot" style="background:#F97316">O</div>
+            <div class="molecule-dot" style="background:#F97316">O</div>
+            <div class="molecule-dot" style="background:#F97316">O</div>
+          </div>
+        </div>
+        <div class="gas-label" style="color:#F97316">O₂</div>
+        <div class="gas-mol">6 molekul</div>
+        <div class="gas-vol">1 volume</div>
+      </div>
+
+      <div class="gas-container">
+        <div class="flask" style="border-color:#A78BFA;background:rgba(167,139,250,0.08)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+            <div class="molecule-dot" style="background:#A78BFA">N</div>
+            <div class="molecule-dot" style="background:#A78BFA">N</div>
+            <div class="molecule-dot" style="background:#A78BFA">N</div>
+            <div class="molecule-dot" style="background:#A78BFA">N</div>
+            <div class="molecule-dot" style="background:#A78BFA">N</div>
+            <div class="molecule-dot" style="background:#A78BFA">N</div>
+          </div>
+        </div>
+        <div class="gas-label" style="color:#A78BFA">N₂</div>
+        <div class="gas-mol">6 molekul</div>
+        <div class="gas-vol">1 volume</div>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:.85rem;color:var(--muted)">
+      Meski jenis molekul berbeda dan massa molar berbeda, jumlah molekul dalam volume yang sama selalu <strong style="color:var(--violet)">identik</strong> pada T dan P yang sama.
+    </p>
+  </div>
+
+  <section>
+    <p class="stag">Implikasi & Hubungan</p>
+    <h2>Keterkaitan dengan Hukum-Hukum Lain</h2>
+    <table class="comp-table">
+      <thead>
+        <tr><th>Konsep</th><th>Rumusan</th><th>Hubungan dengan Avogadro</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hukum Gay-Lussac</td>
+          <td>V gas bereaksi = bilangan bulat</td>
+          <td class="hl">Avogadro menjelaskan mengapa → karena molekul bereaksi dalam rasio bulat</td>
+        </tr>
+        <tr>
+          <td>Hukum Gas Ideal</td>
+          <td>PV = nRT</td>
+          <td class="hl">n (mol) = jumlah partikel/N_A; V ∝ n langsung dari hipotesis Avogadro</td>
+        </tr>
+        <tr>
+          <td>Volume Molar</td>
+          <td>22,4 L/mol (STP)</td>
+          <td class="hl">Konsekuensi langsung: 1 mol gas apapun = 22,4 L pada 0°C & 1 atm</td>
+        </tr>
+        <tr>
+          <td>Massa Molar</td>
+          <td>M = massa/mol</td>
+          <td class="hl">Avogadro membedakan berat atom vs molekul, fondasi penghitungan massa molar</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <p class="stag">Linimasa</p>
+    <h2>Perjalanan Panjang Menuju Pengakuan</h2>
+    <div class="tline">
+      <div class="ti">
+        <div class="ti-dot">1808</div>
+        <div>
+          <strong>Gay-Lussac — Hukum Perbandingan Volume</strong>
+          <span>Mengamati bahwa volume gas bereaksi dalam rasio bilangan bulat sederhana, namun tidak bisa menjelaskan mengapa.</span>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-dot">1811</div>
+        <div>
+          <strong>Avogadro Menerbitkan Hipotesisnya</strong>
+          <span>Dalam makalah di Journal de Physique, ia mengusulkan bahwa volume sama gas pada kondisi sama mengandung jumlah molekul sama.</span>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-dot">1811</div>
+        <div>
+          <strong>Diabaikan oleh Komunitas Ilmiah</strong>
+          <span>Berzelius, Dalton, dan tokoh kimia lainnya tidak menerima hipotesis ini. Perbedaan antara atom dan molekul terlalu asing saat itu.</span>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-dot">1856</div>
+        <div>
+          <strong>Avogadro Wafat Tanpa Pengakuan</strong>
+          <span>Ia meninggal dunia di usia 79 tahun tanpa pernah menyaksikan karyanya diterima secara luas.</span>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-dot">1860</div>
+        <div>
+          <strong>Kongres Karlsruhe — Pengakuan Resmi</strong>
+          <span>Stanislao Cannizzaro mempresentasikan karya Avogadro dan meyakinkan dunia bahwa hipotesis ini benar. Kimia modern pun terkonsolidasi.</span>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-dot">1909</div>
+        <div>
+          <strong>Jean Perrin — Konfirmasi Eksperimental</strong>
+          <span>Melalui studi gerak Brown, Perrin pertama kali menentukan nilai N_A secara eksperimental: 6,022 × 10²³. Ia memenangkan Nobel Fisika 1926.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="stag">Aplikasi</p>
+    <h2>Penerapan dalam Sains & Teknologi</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">⚗️</div>
+        <h4>Stoikiometri Gas</h4>
+        <p>Menghitung jumlah mol dan massa gas yang terlibat dalam reaksi menggunakan volume molar 22,4 L/mol.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌡️</div>
+        <h4>Hukum Gas Ideal</h4>
+        <p>PV = nRT langsung menggunakan konsep Avogadro; n (jumlah mol) adalah representasi jumlah partikel.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💨</div>
+        <h4>Meteorologi & Atmosfer</h4>
+        <p>Menghitung jumlah molekul gas di lapisan atmosfer tertentu untuk pemodelan cuaca dan iklim.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💊</div>
+        <h4>Farmakologi</h4>
+        <p>Menentukan dosis obat berbasis mol; N_A digunakan untuk menghitung jumlah molekul aktif dalam dosis tertentu.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔋</div>
+        <h4>Elektrokimia</h4>
+        <p>Konstanta Faraday (F = N_A × e) menghubungkan jumlah elektron dalam reaksi elektrokimia dengan mol.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧬</div>
+        <h4>Biologi Molekuler</h4>
+        <p>Menghitung jumlah molekul DNA, protein, atau enzim dalam larutan untuk eksperimen biokimia.</p>
+      </div>
+    </div>
+  </section>
+
+  <blockquote>
+    <p>"Kita harus mengakui bahwa molekul-molekul gas yang berbeda, pada suhu dan tekanan yang sama, mengandung jumlah molekul elementer yang sama persis."</p>
+    <cite>— Amedeo Avogadro, Essay d'une manière de déterminer les masses relatives..., 1811</cite>
+  </blockquote>
+
+  <hr/>
+
+  <section>
+    <p class="stag">Rangkuman</p>
+    <h2>Poin-Poin Kunci</h2>
+    <ul class="sumlist">
+      <li>Gas-gas berbeda dalam volume sama, T dan P sama, mengandung jumlah molekul yang sama.</li>
+      <li>Dikemukakan oleh Amedeo Avogadro pada tahun 1811, namun baru diakui pada tahun 1860.</li>
+      <li>1 mol zat apapun mengandung 6,022 × 10²³ partikel (Bilangan Avogadro).</li>
+      <li>1 mol gas pada STP menempati volume 22,4 liter (Volume Molar Gas).</li>
+      <li>Menjadi jembatan penjelasan antara Hukum Gay-Lussac dan Teori Atom Dalton.</li>
+      <li>Hipotesis ini menjelaskan mengapa reaksi gas menghasilkan bilangan bulat sederhana dalam volume.</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>
+  <p>Materi Kimia · <span>Hipotesis Avogadro</span> · Amedeo Avogadro (1811)</p>
+</footer>
+</body>
+</html>
