@@ -8,73 +8,91 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#1A0A2E;--surface:#241040;--surface2:#2E1850;
-  --violet:#A78BFA;--violet-dim:#6D28D9;--violet-dark:#4C1D95;
-  --pink:#F472B6;--pink-dim:#831843;
-  --green:#34D399;--green-dim:#065F46;
-  --text:#EDE9FE;--muted:#9B8EC4;--border:rgba(167,139,250,0.2);
+  --bg:#FFF7ED;
+  --surface:#FFFFFF;
+  --surface2:#FFEDD5;
+  --orange:#F97316;
+  --orange-dark:#C2410C;
+  --orange-deep:#7C2D12;
+  --orange-bright:#FB923C;
+  --orange-light:#FED7AA;
+  --orange-pale:#FEF3C7;
+  --yellow:#FBBF24;
+  --text:#431407;
+  --muted:#9A3412;
+  --border:rgba(249,115,22,0.22);
+  --border-strong:rgba(249,115,22,0.45);
 }
 body{background:var(--bg);color:var(--text);font-family:'Mulish',sans-serif;font-size:16px;line-height:1.75}
 
-/* ANIMATED STARS */
+/* HEADER */
 header{
   padding:4.5rem 2rem 3rem;text-align:center;
-  background:radial-gradient(ellipse at 20% 50%,#2E1850 0%,#1A0A2E 60%),
-             radial-gradient(ellipse at 80% 20%,#240840 0%,transparent 50%);
-  border-bottom:1px solid var(--border);position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#92400E 0%,#C2410C 20%,#EA580C 45%,#F97316 70%,#FBBF24 100%);
+  border-bottom:3px solid var(--orange-dark);
+  position:relative;overflow:hidden;
 }
-.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s infinite}
-@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
-.chip{display:inline-block;background:rgba(167,139,250,0.12);border:1px solid var(--border);
-  color:var(--violet);font-size:11px;letter-spacing:4px;text-transform:uppercase;
+
+/* Decorative circles replacing stars */
+.star{position:absolute;border-radius:50%;background:rgba(255,255,255,0.18);animation:glow 3s infinite}
+@keyframes glow{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.6;transform:scale(1.2)}}
+
+.chip{display:inline-block;background:rgba(255,255,255,0.18);backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,0.35);color:#fff;
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
   padding:6px 18px;border-radius:20px;margin-bottom:1.25rem;position:relative}
 header h1{font-family:'Spectral',serif;font-size:clamp(2rem,5vw,3.4rem);
-  font-weight:700;color:#fff;line-height:1.2;position:relative}
-header h1 em{color:var(--violet);font-style:normal}
-.hsub{margin-top:.75rem;color:var(--muted);font-size:.9rem;position:relative}
-.vrule{width:60px;height:2px;background:linear-gradient(90deg,var(--violet),var(--pink));
+  font-weight:700;color:#fff;line-height:1.2;position:relative;
+  text-shadow:0 2px 10px rgba(124,45,18,0.4)}
+header h1 em{color:#FEF9C3;font-style:normal}
+.hsub{margin-top:.75rem;color:rgba(255,255,255,0.8);font-size:.9rem;position:relative}
+.vrule{width:60px;height:3px;background:rgba(255,255,255,0.5);
   margin:1.25rem auto 0;border-radius:2px}
 
 .container{max-width:880px;margin:0 auto;padding:3rem 2rem}
-.stag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--violet);margin-bottom:.35rem}
-h2{font-family:'Spectral',serif;font-size:1.8rem;font-weight:600;color:#fff;
-  margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.stag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--orange-dark);margin-bottom:.35rem;font-weight:600}
+h2{font-family:'Spectral',serif;font-size:1.8rem;font-weight:600;color:var(--orange-deep);
+  margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:2px solid var(--border-strong)}
 p{margin-bottom:1rem;color:var(--text)}
 
-.def-box{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--violet);
-  border-radius:8px;padding:1.75rem 2rem;margin-bottom:3rem}
-.def-box p{color:#DDD6FE}
+.def-box{background:linear-gradient(135deg,var(--orange-dark),var(--orange));
+  border-radius:12px;padding:1.75rem 2rem;margin-bottom:3rem;
+  box-shadow:0 8px 32px rgba(234,88,12,0.3)}
+.def-box p{color:#fff}
 .formula-center{font-family:'Spectral',serif;font-size:1.3rem;font-weight:600;
-  color:var(--violet);text-align:center;margin:1rem 0}
+  color:#FEF9C3;text-align:center;margin:1rem 0;
+  background:rgba(0,0,0,0.15);border-radius:6px;padding:.5rem 1rem}
 
 /* KEY NUMBER */
 .avogadro-number{
-  background:linear-gradient(135deg,var(--violet-dark),#2E1850);
-  border:1px solid var(--border);border-radius:10px;
+  background:linear-gradient(135deg,var(--orange-deep) 0%,var(--orange-dark) 50%,var(--orange) 100%);
+  border-radius:12px;
   padding:2rem;text-align:center;margin-bottom:3rem;
+  box-shadow:0 8px 32px rgba(194,65,12,0.35);
 }
-.avo-num{font-family:'Spectral',serif;font-size:2.2rem;font-weight:700;color:var(--violet);
-  letter-spacing:1px;display:block}
-.avo-label{font-size:.85rem;color:var(--muted);margin-top:.35rem;display:block}
-.avo-explain{font-size:.9rem;color:#DDD6FE;margin-top:1rem;line-height:1.7}
+.avo-num{font-family:'Spectral',serif;font-size:2.2rem;font-weight:700;color:#FEF9C3;
+  letter-spacing:1px;display:block;text-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.avo-label{font-size:.85rem;color:rgba(255,255,255,0.75);margin-top:.35rem;display:block}
+.avo-explain{font-size:.9rem;color:#FED7AA;margin-top:1rem;line-height:1.7}
 
 /* PENEMU */
 .penemu-grid{display:grid;grid-template-columns:220px 1fr;gap:2.5rem;margin-bottom:3rem;align-items:start}
 @media(max-width:580px){.penemu-grid{grid-template-columns:1fr}}
 .pfr{width:190px;height:250px;margin:0 auto;overflow:hidden;border-radius:8px;
-  border:2px solid var(--violet-dim);background:var(--surface2);
-  box-shadow:6px 6px 0 var(--violet-dark)}
+  border:3px solid var(--orange);background:var(--surface2);
+  box-shadow:6px 6px 0 var(--orange-light)}
 .pfr img{width:100%;height:100%;object-fit:cover;object-position:top}
-.pname{margin-top:.75rem;font-family:'Spectral',serif;font-size:1rem;font-weight:600;color:#fff;text-align:center}
+.pname{margin-top:.75rem;font-family:'Spectral',serif;font-size:1rem;font-weight:600;color:var(--orange-deep);text-align:center}
 .pyear{font-size:.78rem;color:var(--muted);text-align:center;margin-top:2px}
-.hbox{background:rgba(167,139,250,0.08);border-left:3px solid var(--violet);
-  padding:.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0}
-.hbox em{color:#DDD6FE;font-style:italic}
+.hbox{background:var(--surface2);border-left:4px solid var(--orange);
+  padding:.85rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0;
+  box-shadow:inset 0 0 0 1px var(--border)}
+.hbox em{color:var(--orange-dark);font-style:italic}
 
 /* MOLECULE DIAGRAM */
-.mol-diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;
-  padding:2rem;margin-bottom:3rem}
-.mol-diagram h3{font-family:'Spectral',serif;color:#fff;font-size:1.2rem;font-weight:600;margin-bottom:1.25rem}
+.mol-diagram{background:var(--surface);border:2px solid var(--orange-light);border-radius:12px;
+  padding:2rem;margin-bottom:3rem;box-shadow:0 4px 16px rgba(249,115,22,0.1)}
+.mol-diagram h3{font-family:'Spectral',serif;color:var(--orange-deep);font-size:1.2rem;font-weight:600;margin-bottom:1.25rem}
 .container-row{display:flex;align-items:flex-end;justify-content:space-around;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}
 .gas-container{text-align:center}
 .flask{
@@ -82,64 +100,68 @@ p{margin-bottom:1rem;color:var(--text)}
   border:2px solid;border-radius:10px;position:relative;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
 }
-.molecule-dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:#fff}
+.molecule-dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff}
 .gas-label{font-family:'Spectral',serif;font-weight:600;font-size:1rem;margin-top:.5rem}
 .gas-mol{font-size:.78rem;color:var(--muted);margin-top:2px}
-.gas-vol{font-size:.72rem;color:var(--violet);margin-top:2px}
+.gas-vol{font-size:.72rem;color:var(--orange-dark);margin-top:2px;font-weight:600}
 
 /* COMPARISON TABLE */
-.comp-table{width:100%;border-collapse:collapse;margin-bottom:3rem}
-.comp-table th{background:var(--violet-dark);color:#fff;font-size:.78rem;
-  letter-spacing:1.5px;text-transform:uppercase;padding:.7rem 1rem;text-align:left}
-.comp-table td{padding:.7rem 1rem;border-bottom:1px solid var(--border);font-size:.9rem;color:var(--text)}
-.comp-table .hl{color:var(--violet);font-weight:600}
+.comp-table{width:100%;border-collapse:collapse;margin-bottom:3rem;border-radius:10px;overflow:hidden;
+  box-shadow:0 2px 12px rgba(249,115,22,0.12)}
+.comp-table th{background:linear-gradient(90deg,var(--orange-deep),var(--orange-dark));
+  color:#fff;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:.7rem 1rem;text-align:left}
+.comp-table td{padding:.7rem 1rem;border-bottom:1px solid var(--orange-light);font-size:.9rem;color:var(--text);background:var(--surface)}
+.comp-table .hl{color:var(--orange-dark);font-weight:600}
 .comp-table tr:last-child td{border-bottom:none}
-.comp-table tr:hover td{background:rgba(167,139,250,0.05)}
+.comp-table tr:nth-child(even) td{background:var(--surface2)}
 
 /* IMPACT CARDS */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:3rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;
-  padding:1.25rem;border-top:3px solid var(--violet)}
+.card{background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;
+  padding:1.25rem;border-top:4px solid var(--orange)}
 .card-icon{font-size:1.75rem;margin-bottom:.5rem}
-.card h4{font-family:'Spectral',serif;font-size:1rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.card h4{font-family:'Spectral',serif;font-size:1rem;font-weight:600;color:var(--orange-deep);margin-bottom:.4rem}
 .card p{font-size:.875rem;color:var(--muted);margin:0;line-height:1.6}
 
 /* TIMELINE */
 .tline{position:relative;margin-bottom:3rem}
-.tline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:1px;background:var(--border)}
+.tline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--orange),var(--orange-light))}
 .ti{display:flex;gap:1.25rem;margin-bottom:1.5rem;align-items:flex-start}
-.ti-dot{width:32px;height:32px;border-radius:50%;background:var(--violet-dark);
-  border:2px solid var(--violet);color:var(--violet);
-  font-size:.68rem;font-weight:600;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;position:relative}
-.ti strong{display:block;color:#fff;font-family:'Spectral',serif;font-size:1rem;font-weight:600}
+.ti-dot{width:32px;height:32px;border-radius:50%;background:var(--orange);
+  border:3px solid var(--orange-light);color:#fff;
+  font-size:.65rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;position:relative;
+  box-shadow:0 0 0 4px rgba(249,115,22,0.18)}
+.ti strong{display:block;color:var(--orange-deep);font-family:'Spectral',serif;font-size:1rem;font-weight:600}
 .ti span{font-size:.88rem;color:var(--muted)}
 
-blockquote{border-left:3px solid var(--violet);padding:.85rem 1.25rem;
-  background:rgba(167,139,250,0.07);border-radius:0 6px 6px 0;margin:0 0 3rem}
-blockquote p{font-family:'Spectral',serif;font-size:1.1rem;color:#DDD6FE;font-style:italic;margin:0}
+blockquote{border-left:4px solid var(--orange);padding:.85rem 1.25rem;
+  background:var(--surface2);border-radius:0 8px 8px 0;margin:0 0 3rem}
+blockquote p{font-family:'Spectral',serif;font-size:1.1rem;color:var(--orange-dark);font-style:italic;margin:0}
 blockquote cite{display:block;margin-top:.5rem;font-size:.78rem;color:var(--muted);font-style:normal}
 
 .sumlist{list-style:none;padding:0;margin-bottom:2rem}
 .sumlist li{padding:.6rem 0 .6rem 1.5rem;border-bottom:1px solid var(--border);
   position:relative;color:var(--text);font-size:.95rem}
-.sumlist li::before{content:'›';position:absolute;left:0;color:var(--violet);font-weight:700;font-size:1.1rem}
+.sumlist li::before{content:'›';position:absolute;left:0;color:var(--orange);font-weight:700;font-size:1.1rem}
 
-footer{background:var(--surface);border-top:1px solid var(--border);text-align:center;
-  padding:1.5rem;font-size:.85rem;color:var(--muted)}
-footer span{color:var(--violet)}
-hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+footer{background:linear-gradient(90deg,var(--orange-deep),var(--orange-dark));
+  border-top:none;text-align:center;
+  padding:1.5rem;font-size:.85rem;color:rgba(255,255,255,0.7)}
+footer span{color:var(--orange-light)}
+hr{border:none;border-top:2px solid var(--orange-light);margin:2.5rem 0}
 </style>
 </head>
 <body>
 
 <header>
-  <!-- decorative stars -->
-  <div class="star" style="width:3px;height:3px;top:10%;left:15%;animation-delay:.5s"></div>
-  <div class="star" style="width:2px;height:2px;top:25%;left:35%;animation-delay:1.2s"></div>
-  <div class="star" style="width:4px;height:4px;top:15%;right:20%;animation-delay:.8s"></div>
-  <div class="star" style="width:2px;height:2px;top:40%;right:40%;animation-delay:2s"></div>
-  <div class="star" style="width:3px;height:3px;top:60%;left:10%;animation-delay:1.5s"></div>
+  <!-- decorative glows -->
+  <div class="star" style="width:14px;height:14px;top:10%;left:15%;animation-delay:.5s"></div>
+  <div class="star" style="width:9px;height:9px;top:25%;left:35%;animation-delay:1.2s"></div>
+  <div class="star" style="width:18px;height:18px;top:15%;right:20%;animation-delay:.8s"></div>
+  <div class="star" style="width:10px;height:10px;top:40%;right:40%;animation-delay:2s"></div>
+  <div class="star" style="width:12px;height:12px;top:60%;left:10%;animation-delay:1.5s"></div>
 
   <div class="chip">Hukum Dasar Kimia</div>
   <h1><em>Hipotesis</em> Avogadro</h1>
@@ -155,7 +177,7 @@ hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
     <div class="def-box">
       <p>Hipotesis Avogadro menyatakan bahwa <strong>pada suhu dan tekanan yang sama, gas-gas yang berbeda dengan volume yang sama mengandung jumlah molekul yang sama</strong>, tidak bergantung pada jenis atau sifat fisika-kimia gas tersebut.</p>
       <p class="formula-center">V ∝ n  (pada T dan P konstan)</p>
-      <p style="text-align:center;font-size:.88rem;color:#9B8EC4">Jika volume sama, suhu sama, tekanan sama → jumlah molekul sama (untuk gas apapun)</p>
+      <p style="text-align:center;font-size:.88rem;color:rgba(255,255,255,0.8)">Jika volume sama, suhu sama, tekanan sama → jumlah molekul sama (untuk gas apapun)</p>
     </div>
   </section>
 
@@ -164,7 +186,7 @@ hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
     <span class="avo-num">6,022 × 10²³</span>
     <span class="avo-label">Bilangan Avogadro (N_A) — jumlah partikel dalam 1 mol zat</span>
     <p class="avo-explain">
-      Satu mol gas apapun pada STP (0°C, 1 atm) menempati volume <strong style="color:var(--violet)">22,4 liter</strong> dan mengandung tepat <strong style="color:var(--violet)">6,022 × 10²³ molekul</strong>. Ini adalah konsekuensi langsung dari Hipotesis Avogadro dan merupakan salah satu konstanta fisika paling fundamental.
+      Satu mol gas apapun pada STP (0°C, 1 atm) menempati volume <strong style="color:#FEF9C3">22,4 liter</strong> dan mengandung tepat <strong style="color:#FEF9C3">6,022 × 10²³ molekul</strong>. Ini adalah konsekuensi langsung dari Hipotesis Avogadro dan merupakan salah satu konstanta fisika paling fundamental.
     </p>
   </div>
 
@@ -201,56 +223,56 @@ hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
 
     <div class="container-row">
       <div class="gas-container">
-        <div class="flask" style="border-color:#3B82F6;background:rgba(59,130,246,0.08)">
+        <div class="flask" style="border-color:var(--orange-bright);background:rgba(249,115,22,0.07)">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
-            <div class="molecule-dot" style="background:#3B82F6">H</div>
-            <div class="molecule-dot" style="background:#3B82F6">H</div>
-            <div class="molecule-dot" style="background:#3B82F6">H</div>
-            <div class="molecule-dot" style="background:#3B82F6">H</div>
-            <div class="molecule-dot" style="background:#3B82F6">H</div>
-            <div class="molecule-dot" style="background:#3B82F6">H</div>
+            <div class="molecule-dot" style="background:var(--orange-bright)">H</div>
+            <div class="molecule-dot" style="background:var(--orange-bright)">H</div>
+            <div class="molecule-dot" style="background:var(--orange-bright)">H</div>
+            <div class="molecule-dot" style="background:var(--orange-bright)">H</div>
+            <div class="molecule-dot" style="background:var(--orange-bright)">H</div>
+            <div class="molecule-dot" style="background:var(--orange-bright)">H</div>
           </div>
         </div>
-        <div class="gas-label" style="color:#3B82F6">H₂</div>
+        <div class="gas-label" style="color:var(--orange-bright)">H₂</div>
         <div class="gas-mol">6 molekul</div>
         <div class="gas-vol">1 volume</div>
       </div>
 
       <div class="gas-container">
-        <div class="flask" style="border-color:#F97316;background:rgba(249,115,22,0.08)">
+        <div class="flask" style="border-color:var(--orange-dark);background:rgba(194,65,12,0.07)">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
-            <div class="molecule-dot" style="background:#F97316">O</div>
-            <div class="molecule-dot" style="background:#F97316">O</div>
-            <div class="molecule-dot" style="background:#F97316">O</div>
-            <div class="molecule-dot" style="background:#F97316">O</div>
-            <div class="molecule-dot" style="background:#F97316">O</div>
-            <div class="molecule-dot" style="background:#F97316">O</div>
+            <div class="molecule-dot" style="background:var(--orange-dark)">O</div>
+            <div class="molecule-dot" style="background:var(--orange-dark)">O</div>
+            <div class="molecule-dot" style="background:var(--orange-dark)">O</div>
+            <div class="molecule-dot" style="background:var(--orange-dark)">O</div>
+            <div class="molecule-dot" style="background:var(--orange-dark)">O</div>
+            <div class="molecule-dot" style="background:var(--orange-dark)">O</div>
           </div>
         </div>
-        <div class="gas-label" style="color:#F97316">O₂</div>
+        <div class="gas-label" style="color:var(--orange-dark)">O₂</div>
         <div class="gas-mol">6 molekul</div>
         <div class="gas-vol">1 volume</div>
       </div>
 
       <div class="gas-container">
-        <div class="flask" style="border-color:#A78BFA;background:rgba(167,139,250,0.08)">
+        <div class="flask" style="border-color:var(--yellow);background:rgba(251,191,36,0.1)">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
-            <div class="molecule-dot" style="background:#A78BFA">N</div>
-            <div class="molecule-dot" style="background:#A78BFA">N</div>
-            <div class="molecule-dot" style="background:#A78BFA">N</div>
-            <div class="molecule-dot" style="background:#A78BFA">N</div>
-            <div class="molecule-dot" style="background:#A78BFA">N</div>
-            <div class="molecule-dot" style="background:#A78BFA">N</div>
+            <div class="molecule-dot" style="background:var(--yellow);color:var(--orange-deep)">N</div>
+            <div class="molecule-dot" style="background:var(--yellow);color:var(--orange-deep)">N</div>
+            <div class="molecule-dot" style="background:var(--yellow);color:var(--orange-deep)">N</div>
+            <div class="molecule-dot" style="background:var(--yellow);color:var(--orange-deep)">N</div>
+            <div class="molecule-dot" style="background:var(--yellow);color:var(--orange-deep)">N</div>
+            <div class="molecule-dot" style="background:var(--yellow);color:var(--orange-deep)">N</div>
           </div>
         </div>
-        <div class="gas-label" style="color:#A78BFA">N₂</div>
+        <div class="gas-label" style="color:var(--yellow)">N₂</div>
         <div class="gas-mol">6 molekul</div>
         <div class="gas-vol">1 volume</div>
       </div>
     </div>
 
     <p style="text-align:center;font-size:.85rem;color:var(--muted)">
-      Meski jenis molekul berbeda dan massa molar berbeda, jumlah molekul dalam volume yang sama selalu <strong style="color:var(--violet)">identik</strong> pada T dan P yang sama.
+      Meski jenis molekul berbeda dan massa molar berbeda, jumlah molekul dalam volume yang sama selalu <strong style="color:var(--orange-dark)">identik</strong> pada T dan P yang sama.
     </p>
   </div>
 
@@ -395,7 +417,7 @@ hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
 </div>
 
 <footer>
-  <p>Materi Kimia · <span>Hipotesis Avogadro</span> · Amedeo Avogadro (1811)</p>
+  <p><span>Hipotesis Avogadro</span> · Amedeo Avogadro (1811)</p>
 </footer>
 </body>
 </html>
